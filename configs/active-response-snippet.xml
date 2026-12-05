@@ -1,0 +1,16 @@
+<!-- Phase 2 Design: Automated iptables Containment on SSH Brute-Force -->
+<ossec_config>
+  <command>
+    <name>firewall-drop</name>
+    <executable>firewall-drop</executable>
+    <timeout_allowed>yes</timeout_allowed>
+  </command>
+
+  <active-response>
+    <command>firewall-drop</command>
+    <location>local</location>
+    <!-- Trigger on Rule 5710 (non-existent user) / 5712 (SSH brute-force) -->
+    <rules_id>5710,5712</rules_id>
+    <timeout>600</timeout>
+  </active-response>
+</ossec_config>
